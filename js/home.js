@@ -1,5 +1,3 @@
-
-
 const bookList = document.getElementById("bookList");
 const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
@@ -10,6 +8,34 @@ let allBooks = getAllBooks();
 
 // Selected category
 let selectedCategory = "All";
+
+// Makes text safe to put inside HTML (uploaded books are typed by users)
+function escapeHtml(text) {
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+// Cover of a book (a local cover is made if the book has none)
+function coverOf(book) {
+    return book.cover || makeCover(book.title, book.author, book.category);
+}
+
+// If a cover image cannot be loaded, replace it with a locally made cover.
+// Call this after adding images to a container.
+function addCoverFallback(container) {
+    container.querySelectorAll("img[data-book-id]").forEach(function (image) {
+        image.addEventListener("error", function () {
+            const book = getBookById(image.dataset.bookId);
+            if (book) {
+                image.src = makeCover(book.title, book.author, book.category);
+            }
+        }, { once: true });
+    });
+}
 
 // Display books
 function displayBooks(books) {
@@ -31,15 +57,16 @@ function displayBooks(books) {
         bookCard.classList.add("book-card");
 
         bookCard.innerHTML = `
-            <img src="${book.cover}" alt="${book.title}">
+            <div class="book-cover">
+                <img src="${escapeHtml(coverOf(book))}" alt="${escapeHtml(book.title)}" data-book-id="${book.id}">
+                <span class="book-badge" style="background:${coverColors[book.category] || "#7655a6"}">${escapeHtml(book.category)}</span>
+            </div>
 
-            <h3>${book.title}</h3>
+            <h3>${escapeHtml(book.title)}</h3>
 
-            <p>Author: ${book.author}</p>
+            <p class="book-author">${escapeHtml(book.author)}</p>
 
-            <p>Category: ${book.category}</p>
-
-            <p>Rating: ⭐ ${book.rating || "Not rated"}</p>
+            <p class="book-rating">⭐ ${book.rating || "Not rated"}</p>
 
             <a href="details.html?id=${book.id}">
                 View Details
@@ -48,6 +75,8 @@ function displayBooks(books) {
 
         bookList.appendChild(bookCard);
     });
+
+    addCoverFallback(bookList);
 }
 
 // Search and filter books
@@ -102,12 +131,16 @@ categoryButtons.forEach(function(button) {
 
 // Show all books
 displayBooks(allBooks);
-// Fill the stack of covers on each category tile 
+
+// Fill the stack of covers on each category tile
 function fillCategoryStacks() {
     categoryButtons.forEach(function(button) {
         const stack = button.querySelector(".stack");
         const category = button.dataset.category;
         const color = coverColors[category] || "#7655a6";
+        button.style.setProperty("--tile-color", color);
+        button.style.setProperty("--tile-bg", color + "1f");
+        button.style.setProperty("--tile-bg-strong", color + "38");
 
         const booksOfCategory = allBooks.filter(function(book) {
             return category === "All" || book.category === category;
@@ -121,16 +154,20 @@ function fillCategoryStacks() {
             const book = booksOfCategory[index];
 
             if (book) {
-                html += '<img src="' + book.cover + '" alt="' + book.title + '">';
+                html += '<img src="' + escapeHtml(coverOf(book)) + '" alt="" data-book-id="' + book.id + '">';
             } else {
                 html += '<span class="blank" style="background:' + color + '"></span>';
             }
         });
 
         stack.innerHTML = html;
+        addCoverFallback(stack);
     });
 }
-// Featured books: the 4 best rated 
+
+fillCategoryStacks();
+
+// Featured books: the 4 best rated
 const featuredList = document.getElementById("featuredList");
 
 const featuredBooks = allBooks
@@ -143,11 +180,27 @@ const featuredBooks = allBooks
 featuredList.innerHTML = featuredBooks.map(function(book) {
     return `
         <a class="featured-card" href="details.html?id=${book.id}">
-            <img src="${book.cover}" alt="${book.title}">
-            <h3>${book.title}</h3>
+            <img src="${escapeHtml(coverOf(book))}" alt="${escapeHtml(book.title)}" data-book-id="${book.id}">
+            <h3>${escapeHtml(book.title)}</h3>
             <p>⭐ ${book.rating || "Not rated"}</p>
         </a>
     `;
 }).join("");
 
-fillCategoryStacks();
+addCoverFallback(featuredList);
+
+// Clear filters button
+const clearBtn = document.getElementById("clearFilters");
+
+clearBtn.addEventListener("click", function() {
+    searchInput.value = "";
+    selectedCategory = "All";
+
+    categoryButtons.forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    document.querySelector('.category-btn[data-category="All"]').classList.add("active");
+
+    filterBooks();
+});

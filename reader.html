@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Read Book - Digital Library</title>
+    <title>Reader - Digital Library</title>
 
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/details.css">
+    <link rel="stylesheet" href="css/reader.css">
 </head>
 <body>
 
@@ -23,11 +23,28 @@
         </nav>
     </header>
 
-    <main class="reader-container" id="readerContainer">
-        <!-- PDF will appear here -->
+    <main class="reader-page">
+        <div class="reader-top">
+            <a id="backLink" href="index.html#books" class="back-link">← Back</a>
+
+            <div class="reader-heading">
+                <h1 id="readerTitle">Reader</h1>
+                <p id="readerAuthor"></p>
+            </div>
+
+            <div class="reader-actions" id="readerActions"></div>
+        </div>
+
+        <div id="readerMessage" class="reader-message" hidden></div>
+
+        <iframe id="pdfFrame" class="pdf-frame" title="Book PDF" hidden></iframe>
+
+        <p class="reader-help" id="readerHelp" hidden>
+            If the book does not appear (this can happen on some phones), use "Open in new tab" or "Download PDF".
+        </p>
     </main>
 
-      <footer class="footer">
+    <footer class="footer">
         <h3 class="footer-title">Digital Library</h3>
 
         <ul class="footer-links">
@@ -42,6 +59,6 @@
 
     <script src="js/data/books.js"></script>
     <script src="js/storage.js"></script>
-    <script src="js/home.js"></script>
+    <script src="js/reader.js"></script>
 </body>
 </html>

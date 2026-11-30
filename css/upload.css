@@ -1,0 +1,236 @@
+/* ===== Upload page ===== */
+
+.upload-section,
+.my-books-section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.upload-section h1,
+.my-books-section h2 {
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.section-note {
+    color: #666666;
+    margin-bottom: 24px;
+}
+
+/* Form */
+.upload-form {
+    background: var(--bg);
+    border: 1px solid #e4def0;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.optional {
+    font-weight: normal;
+    color: #777777;
+}
+
+.upload-form input[type="text"],
+.upload-form select,
+.upload-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cfc7e0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    background: #ffffff;
+}
+
+.upload-form textarea {
+    resize: vertical;
+}
+
+.upload-form input:focus,
+.upload-form select:focus,
+.upload-form textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.hint {
+    color: #777777;
+    font-size: 14px;
+}
+
+.cover-preview {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-top: 8px;
+    border: 1px solid #e4def0;
+}
+
+.cover-preview[hidden] {
+    display: none;
+}
+
+/* Rights checkbox */
+.checkbox-group {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.checkbox-group input {
+    margin-top: 5px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.checkbox-group label {
+    font-weight: normal;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 26px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Messages */
+.form-message {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.success {
+    background: #e6f4ea;
+    color: #1e6b34;
+}
+
+.form-message.error {
+    background: #fdecea;
+    color: #a12622;
+}
+
+.form-message.info {
+    background: var(--secondary);
+    color: var(--dark);
+}
+
+/* My uploaded books */
+.empty-text {
+    color: #666666;
+    margin-top: 12px;
+}
+
+.my-book {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid #e4def0;
+    border-radius: 10px;
+}
+
+.my-book-cover {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.my-book-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.my-book-info h3 {
+    font-size: 17px;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+}
+
+.my-book-meta {
+    color: #666666;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.my-book-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-small {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-small:hover {
+    background: var(--secondary);
+}
+
+.btn-danger {
+    border-color: #c0392b;
+    color: #c0392b;
+}
+
+.btn-danger:hover {
+    background: #fdecea;
+}
+
+@media (max-width: 600px) {
+    .upload-form {
+        padding: 20px;
+    }
+
+    .my-book {
+        flex-wrap: wrap;
+    }
+
+    .my-book-actions {
+        width: 100%;
+    }
+}

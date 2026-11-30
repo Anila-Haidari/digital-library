@@ -23,11 +23,20 @@
         </nav>
     </header>
 
-    <main class="details-container" id="bookDetails">
-        <!-- Book details will appear here -->
+    <main class="details-page">
+        <a href="index.html#books" class="back-link">← Back to books</a>
+
+        <section id="bookDetails">
+            <!-- The book information appears here -->
+        </section>
+
+        <section class="related-section" id="relatedSection" hidden>
+            <h2>More books in this category</h2>
+            <div class="related-list" id="relatedList"></div>
+        </section>
     </main>
 
-      <footer class="footer">
+    <footer class="footer">
         <h3 class="footer-title">Digital Library</h3>
 
         <ul class="footer-links">
@@ -42,6 +51,6 @@
 
     <script src="js/data/books.js"></script>
     <script src="js/storage.js"></script>
-    <script src="js/home.js"></script>
+    <script src="js/details.js"></script>
 </body>
 </html>
