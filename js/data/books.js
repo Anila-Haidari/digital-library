@@ -11,10 +11,18 @@ const coverColors = {
     "History": "#3b5b92",
     "Other": "#5a6072"
 };
-
 // Makes a simple cover image locally (no internet needed)
 function makeCover(title, author, category) {
     const color = coverColors[category] || "#7655a6";
+
+    // Makes text safe to put inside the SVG
+    function safe(text) {
+        return String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
 
     // Split the title into lines of about 14 characters
     const lines = [];
@@ -35,7 +43,7 @@ function makeCover(title, author, category) {
     const titleText = lines.map(function (text, index) {
         return '<text x="150" y="' + (startY + index * 36) + '" text-anchor="middle" ' +
             'font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">' +
-            text + '</text>';
+            safe(text) + '</text>';
     }).join("");
 
     const svg =
@@ -45,7 +53,7 @@ function makeCover(title, author, category) {
         titleText +
         '<rect x="120" y="296" width="60" height="3" fill="#ffffff" fill-opacity="0.7"/>' +
         '<text x="150" y="334" text-anchor="middle" font-family="Arial, sans-serif" ' +
-        'font-size="17" fill="#ffffff" fill-opacity="0.9">' + author + '</text>' +
+        'font-size="17" fill="#ffffff" fill-opacity="0.9">' + safe(author) + '</text>' +
         '</svg>';
 
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
